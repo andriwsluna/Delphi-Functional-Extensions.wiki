@@ -1,1 +1,2 @@
-Welcome to the Delphi-Functional-Extensions wiki!
+
+1. [Maybe Monad](https://github.com/andriwsluna/Delphi-Functional-Extensions/wiki/Maybe)
