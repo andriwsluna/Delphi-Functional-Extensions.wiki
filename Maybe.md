@@ -61,4 +61,5 @@ Note that when using Maybe, we are induced to break our code into small function
 
 In this context, the method `ShowPerson()` will only be called if exists a person in the result of `GetPerson()`. 
 
+### See a full example [here](https://github.com/andriwsluna/Delphi-Functional-Extensions/blob/main/examples/basic/maybe/uMainForm.pas).
 
