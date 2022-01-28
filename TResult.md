@@ -41,7 +41,7 @@ function TForm1.OpenSQL(SQL: String): TResult<TDataset, string>;
 begin
   if LowerCase(SQL) = 'select * from master' then
   begin
-    Result := TMyDatast.Create(nil);
+    Result := TMyDataset.Create(nil);
   end
   else
   begin
