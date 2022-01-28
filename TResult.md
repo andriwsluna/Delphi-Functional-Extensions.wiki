@@ -135,6 +135,7 @@ begin
     .OnFail(ShowErrorMessage)
 end;
 ``` 
+## See the full examplhe [here](https://github.com/andriwsluna/Delphi-Functional-Extensions/tree/main/examples/basic/result)
 
 
 
