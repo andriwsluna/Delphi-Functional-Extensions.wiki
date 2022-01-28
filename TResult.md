@@ -30,11 +30,13 @@ Function OpenSQL(SQL : String ; Var Error : string) : Boolean;
 If a error occurs, the `Error` variable is assigned with the error message.
 
 But this is a bad praticle. Cause `Side Effect` and turn our function to a impure function.
-## How to solve this with TResult?
+### How to solve this with TResult?
 Define the positive and negative result. And then, declare the function like the following:
 ``` delphi
 Function OpenSQL(Const SQL : string) : TResult<TDataset, string>;
 ```
+And now, the function returns a box with a `TDataset` or a `string`, but not both.
+
 And then use implict type cast to assign the result:
 ``` delphi
 function TForm1.OpenSQL(SQL: String): TResult<TDataset, string>;
@@ -49,8 +51,90 @@ begin
   end;
 end;
 ```
+## How to manipulate TResult?
+### OnSuccess
+`OnSucces(CallBack)` is a method thats receive a procedure as CallBack argument. This procedure must have a argument of Success type. In our example, the Success Type is `TDataset`.
 
-  
+Using anonymous procedure, to handle a success event, we have this code:
+``` delphi
+begin
+  OpenSQL('select * from master')
+    .OnSuccess
+    (
+      procedure(dataset : Tdataset)
+      begin
+        if dataset.IsEmpty then
+        begin
+          ShowMessage('Dataset is empty');
+        end;
+      end
+    )
+end;
+```
+### OnFail
+`OnFail(CallBack)` is a method thats receive a procedure as CallBack argument. This procedure don't have arguments. 
+
+Using anonymous procedure, to handle a `Fail Event`, we have this code:
+``` delphi
+begin
+  OpenSQL('select * from person')
+    .OnFail
+    (
+      procedure(ErrorMessage : string)
+      begin
+        ShowMessage(ErrorMessage);
+      end
+    )
+end;
+```
+### Currying OnSuccess and OnFail
+To handle the two events, do this:
+``` delphi
+begin
+  OpenSQL('select * from person')
+    .OnSuccess
+    (
+      procedure(dataset : Tdataset)
+      begin
+        if dataset.IsEmpty then
+        begin
+          ShowMessage('Dataset is empty');
+        end;
+      end
+    )
+    .OnFail
+    (
+      procedure(ErrorMessage : string)
+      begin
+        ShowMessage(ErrorMessage);
+      end
+    )
+end;
+```
+### How to simplify this code?
+Turn the Callbacks in declared procedures like following:
+``` delphi
+procedure TForm1.VerifyDataset(Dataset: TDataset);
+begin
+  if Dataset.IsEmpty then
+  begin
+    ShowMessage('Dataset is empty');
+  end;
+end;
+
+procedure TForm1.ShowErrorMessage(ErrorMessage: String);
+begin
+  ShowMessage(ErrorMessage);
+end; 
+```
+And then, do this:
+``` delphi
+begin
+  OpenSQL('select * from person')
+    .OnSuccess(VerifyDataset)
+    .OnFail(ShowErrorMessage)
+end;
+``` 
 
 
 
