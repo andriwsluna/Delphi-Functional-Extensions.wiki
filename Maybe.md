@@ -1,5 +1,7 @@
 ## Whats is Maybe?
-### In this code
+Maybe is a monad to help you to use the context box. Exposing the null pointer. 
+### Why?
+In this code
 ``` delphi
 Function GetPerson() : TPerson;
 ```
