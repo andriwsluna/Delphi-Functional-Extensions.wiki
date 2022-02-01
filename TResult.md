@@ -72,7 +72,8 @@ begin
 end;
 ```
 ### OnFail
-`OnFail(CallBack)` is a method thats receive a procedure as CallBack argument. This procedure don't have arguments. 
+`OnFail(CallBack)` is a method thats receive a procedure as CallBack argument. This procedure must have a argument of Failtype. In our example, the FailType is a string.
+
 
 Using anonymous procedure, to handle a `Fail Event`, we have this code:
 ``` delphi
